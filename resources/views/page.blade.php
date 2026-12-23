@@ -23,9 +23,12 @@
         ])
     @endif
 
+    @if ($isHome)
+        @include('partials.home-content', ['sections' => home_sections($content)])
+    @else
     <article class="section">
         <div class="container">
-            @if (! $isHome && ! $contentHasH1)
+            @if (! $contentHasH1)
                 <h1 class="page-title">{{ $page->title }}</h1>
             @endif
 
@@ -37,6 +40,7 @@
             @endif
         </div>
     </article>
+    @endif
 
     @if ($page->has_form)
         <section class="section section--tight">

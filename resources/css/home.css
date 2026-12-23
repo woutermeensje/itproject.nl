@@ -1,0 +1,61 @@
+/* Homepage onder de hero (partials/home-content.blade.php). Alles op dezelfde 1200px als de hero-tekst. */
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px 0 64px; }
+.home p { margin: 0 0 14px; font-weight: 300; }
+.home p:last-child { margin-bottom: 0; }
+.home-title { font-size: 20px; margin: 0 0 12px; }
+
+/* Logo's: los op de achtergrond. Multiply laat de witte achtergrond van de logobestanden wegvallen;
+   object-fit: cover snijdt de lege ruimte boven en onder het logo weg. */
+.home-clients { padding-bottom: 16px; }
+.home-clients .img-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: center; gap: 24px; }
+.home-clients .img-row img { width: 190px; max-width: 100%; height: 120px; margin-inline: auto; object-fit: cover; mix-blend-mode: multiply; }
+
+/* Fotoblokken: het hele blok is klikbaar */
+.home .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.home .card { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); transition: border-color .15s ease; }
+.home .card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.home .card h3 { font-size: 18px; }
+.home .card h3 a { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; }
+.home .card h3 a::before { content: ''; position: absolute; inset: 0; }
+.home .card h3 a::after { content: '\e06c' / ''; font-family: 'Phosphor'; font-size: 20px; font-weight: 400; line-height: 1; color: var(--color-primary); transition: transform .15s ease; }
+.home .card:hover, .home .card:focus-within { border-color: var(--color-primary); }
+.home .card:hover h3 a { color: var(--color-primary); }
+.home .card:hover h3 a::after { transform: translateX(3px); }
+
+.home-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px; }
+.home-cta > div:first-child { max-width: 700px; }
+.home-cta .actions { flex-shrink: 0; }
+
+/* Tekst en foto naast elkaar; de foto loopt door tot de rand van het blok */
+.home-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
+.home-split__text { align-self: center; padding: 40px 48px 40px 32px; }
+.home-split > img { width: 100%; height: 100%; min-height: 360px; max-height: 420px; object-fit: cover; }
+.home-split--reverse > img { order: -1; }
+.home-split--reverse .home-split__text { padding: 40px 32px 40px 48px; }
+
+.home-contact { display: grid; gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; font-weight: 300; }
+.home-contact li { display: flex; gap: 14px; }
+.home-contact i { margin-top: 2px; font-size: 22px; color: var(--color-primary); }
+.home-contact strong { display: block; font-weight: 600; }
+.home-contact a { overflow-wrap: anywhere; }
+.home-contact a:hover { color: var(--color-primary); }
+
+.home-texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.home-text { padding: 32px; }
+
+@media (max-width: 860px) {
+    .home { gap: 16px; padding: 32px 0 40px; }
+    .home-cta { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+    .home-split { grid-template-columns: minmax(0, 1fr); }
+    .home-split > img { order: -1; height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+    .home-split__text, .home-split--reverse .home-split__text { padding: 24px 20px; }
+    .home-text { padding: 24px 20px; }
+    .home .cards { gap: 16px; }
+    .home .card h3 { font-size: 16px; }
+    .home .card h3 a { padding: 14px 16px; }
+}
+@media (max-width: 640px) {
+    .home .cards { grid-template-columns: minmax(0, 1fr); }
+    .home-clients .img-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .home-clients .img-row img { width: 150px; height: 95px; }
+}

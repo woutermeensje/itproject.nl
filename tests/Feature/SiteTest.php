@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\AddTrailingSlash;
+use App\Http\Middleware\CanonicalDomain;
 use App\Mail\NewRequestMail;
 use App\Models\ContactRequest;
 use App\Models\Page;
@@ -82,6 +83,20 @@ class SiteTest extends TestCase
     {
         config(['site.media_url' => 'https://cablemanagement.nl']);
         $this->get('/')->assertSee('<div class="img-row"><img decoding="async" src="https://cablemanagement.nl/wp-content/a.png" alt="A"', false);
+    }
+
+    public function test_home_shows_every_section_from_the_seeded_content(): void
+    {
+        Page::query()->delete();
+        $this->seed();
+
+        $response = $this->get('/')->assertOk()
+            ->assertSee('<a href="/diensten/">Diensten</a>', false)
+            ->assertSee('<a href="tel:+31852392040">', false)
+            ->assertDontSee('content-blok', false);
+        foreach (['Opdrachtgevers & Projecten', 'Bekijk de opties', 'Call inplannen', 'Contact', 'IT werkzaamheden uitbesteden', 'Partner voor het uitbesteden', 'Waarom ITproject.nl?', 'Ons team', 'handen uit de mouwen'] as $text) {
+            $response->assertSeeText($text);
+        }
     }
 
     public function test_missing_wordpress_images_are_left_out(): void
@@ -225,7 +240,7 @@ class SiteTest extends TestCase
 
     public function test_canonical_domain_redirects_in_production_only(): void
     {
-        $middleware = new \App\Http\Middleware\CanonicalDomain;
+        $middleware = new CanonicalDomain;
         $next = fn () => response('ok');
         config(['app.url' => 'https://cablemanagement.nl']);
 

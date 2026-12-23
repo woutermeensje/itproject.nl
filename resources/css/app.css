@@ -7,6 +7,7 @@
 @import './buttons.css';
 @import './forms.css';
 @import './content.css';
+@import './home.css';
 
 @source '../**/*.blade.php';
 @source '../**/*.js';

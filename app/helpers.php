@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Page;
+
 if (! function_exists('site_url')) {
     /** URL in WordPress-stijl, mét slash aan het eind: /contact/ (zoals de oude site, zodat Google geen verschil ziet). */
     function site_url(string $path = '/'): string
@@ -125,7 +127,7 @@ if (! function_exists('page_breadcrumbs')) {
      * Kruimelpad volgens de piramide uit SEO.md: Home › Categorie › Pagina.
      * De categorie komt uit het hoofdmenu (submenu-items) of uit 'parents' in config/seo.php.
      */
-    function page_breadcrumbs(\App\Models\Page $page): array
+    function page_breadcrumbs(Page $page): array
     {
         $parent = config('seo.parents')[$page->path] ?? null;
 
@@ -139,7 +141,7 @@ if (! function_exists('page_breadcrumbs')) {
         }
 
         $crumbs = [];
-        if ($parent !== null && $parent !== $page->path && ($parentPage = \App\Models\Page::where('path', $parent)->first(['path', 'title']))) {
+        if ($parent !== null && $parent !== $page->path && ($parentPage = Page::where('path', $parent)->first(['path', 'title']))) {
             $crumbs[] = ['label' => $parentPage->title, 'url' => $parentPage->url()];
         }
         $crumbs[] = ['label' => $page->title, 'url' => $page->url()];
@@ -155,7 +157,7 @@ if (! function_exists('page_html')) {
      * - oude e-mailadressen worden CONTACT_EMAIL;
      * - maximaal één <h1>: de eerste blijft (of geen, als de pagina zelf al een h1 heeft), de rest wordt <h2>;
      * - afbeelding + kop, meerdere keren achter elkaar, wordt een raster met kaartjes;
- * - twee of meer afbeeldingen direct na elkaar (zoals de logo's van opdrachtgevers) komen in een rij.
+     * - twee of meer afbeeldingen direct na elkaar (zoals de logo's van opdrachtgevers) komen in een rij.
      */
     function page_html(?string $html, bool $keepFirstH1 = true): string
     {
@@ -223,5 +225,61 @@ if (! function_exists('content_blocks')) {
         }
 
         return $out;
+    }
+}
+
+if (! function_exists('home_sections')) {
+    /**
+     * Verdeelt de tekst van de homepage in secties (een <h2> met alles eronder), zodat elke sectie een eigen opmaak krijgt.
+     * De teksten blijven uit de database komen; alleen de volgorde binnen een sectie en de vormgeving liggen vast in de view.
+     *
+     * @return array<int, array{type: string, title: string, body: string, logos: string, cards: string, image: string, button: string, more: string}>
+     */
+    function home_sections(string $html): array
+    {
+        $sections = [];
+
+        foreach (preg_split('~(?=<h2(?:\s[^>]*)?>)~', $html, -1, PREG_SPLIT_NO_EMPTY) as $part) {
+            $section = ['type' => 'text', 'title' => '', 'body' => '', 'logos' => '', 'cards' => '', 'image' => '', 'button' => '', 'more' => ''];
+
+            $take = function (string $pattern) use (&$part): string {
+                if (! preg_match($pattern, $part, $match)) {
+                    return '';
+                }
+                $part = str_replace($match[0], '', $part);
+
+                return $match[1] ?? $match[0];
+            };
+
+            $section['title'] = $take('~^\s*<h2[^>]*>(.*?)</h2>~s');
+            $section['cards'] = $take('~<div class="cards">(?:\s*<div class="card">.*?</div>)*\s*</div>~s');
+            $section['logos'] = $take('~<div class="img-row">.*?</div>~s');
+
+            // Knop met eventueel een los woord erachter (in WordPress was dat een tweede knop).
+            if (preg_match('~^(.*?)(<a [^>]*class="btn[^>]*>.*?</a>)(.*)$~s', $part, $match)) {
+                [, $part, $section['button'], $after] = $match;
+                $section['more'] = trim(strip_tags($after));
+            }
+
+            $section['image'] = $take('~<img [^>]+>~');
+            $section['body'] = trim(preg_replace(['~<img [^>]+>~', '~<a [^>]*>\s*</a>~'], '', $part));
+
+            if ($section['body'] !== '' && ! str_contains($section['body'], '<')) {
+                $section['body'] = '<p>'.$section['body'].'</p>';
+            }
+
+            $section['type'] = match (true) {
+                $section['logos'] !== '' || $section['cards'] !== '' => 'intro',
+                $section['button'] !== '' => 'cta',
+                mb_strtolower(trim(strip_tags($section['title']))) === 'contact' => 'contact',
+                default => 'text',
+            };
+
+            if ($section['title'].$section['body'].$section['logos'].$section['cards'].$section['image'] !== '') {
+                $sections[] = $section;
+            }
+        }
+
+        return $sections;
     }
 }
