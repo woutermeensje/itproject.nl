@@ -1,0 +1,40 @@
+/* Knoppen: zelfde opbouw en maten als Studentinhuren.nl (resources/css/buttons.css), in de kleuren van ITproject.nl.
+   Altijd een Phosphor-icoon links van de tekst. Geen onderstreping en geen schaduw. */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 10px 16px;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    background: #fff; color: var(--color-text);
+    font-family: var(--font); font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap;
+    cursor: pointer; box-shadow: none;
+    transition: background-color .15s ease, border-color .15s ease, transform .15s ease, color .15s ease;
+}
+.btn i { font-size: 18px; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+/* a:hover zet de kleur globaal op inherit; daarom elke variant ook met :hover/:focus. */
+.btn-primary, .btn-primary:hover, .btn-primary:focus { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+
+.btn-accent, .btn-accent:hover, .btn-accent:focus { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.btn-accent:hover { background: color-mix(in srgb, var(--color-accent) 86%, #000); border-color: color-mix(in srgb, var(--color-accent) 86%, #000); }
+
+.btn-ghost, .btn-ghost:hover, .btn-ghost:focus { background: #fff; border-color: var(--color-primary); color: var(--color-primary); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-primary) 10%, #fff); }
+
+/* Witte knop op een gekleurde achtergrond (zoals in de hero) */
+.btn-on-dark, .btn-on-dark:hover, .btn-on-dark:focus { background: #fff; border-color: #fff; color: var(--color-primary-dark); }
+.btn-on-dark:hover { background: #f7fafc; border-color: #f7fafc; }
+
+.btn-sm { min-height: 34px; padding: 7px 12px; font-size: 14px; }
+
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .6; pointer-events: none; transform: none; }
+
+/* Alleen bij toetsenbordgebruik een focusrand, niet bij klikken. */
+.btn:focus { outline: none; }
+.btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.hero .btn:focus-visible { outline-color: #fff; }
+
+.icon-btn { background: none; border: 0; padding: 6px; font-size: 18px; color: var(--color-muted); cursor: pointer; }
+.icon-btn:hover { color: #b42318; }

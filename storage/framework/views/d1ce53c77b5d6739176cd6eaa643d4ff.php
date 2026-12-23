@@ -1,0 +1,2 @@
+<a class="wordmark" href="<?php echo e(site_url()); ?>" aria-label="<?php echo e(config('site.name')); ?> home"><span class="wordmark__it">IT</span>project.nl</a>
+<?php /**PATH /Users/woutermeens/Dev/Laravel Projecten/Cablemanagement.nl/resources/views/partials/wordmark.blade.php ENDPATH**/ ?>

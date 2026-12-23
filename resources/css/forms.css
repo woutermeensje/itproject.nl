@@ -1,0 +1,73 @@
+/* ===================================================
+   ALLE FORMULIER-STYLING STAAT IN DIT BESTAND (zie design.md).
+   Zelfde opbouw als Studentinhuren.nl (resources/css/forms.css),
+   in de kleuren van ITproject.nl. Geen losse input-, label- of
+   select-styling in andere bestanden of <style>-blokken.
+=================================================== */
+:root {
+    --field-bg: #ffffff;
+    --field-border: #dedede;
+    --field-border-hover: #c8c8c8;
+    --field-focus: var(--color-primary);
+    --field-error: #b42318;
+    --radius-default: 5px;
+}
+
+/* Labels: overal hetzelfde, nooit hoofdletters */
+label { display: block; margin: 0 0 6px; font-family: var(--font); font-size: 15px; font-weight: 600; color: #333; line-height: 1.3; text-transform: none; letter-spacing: normal; }
+.label__optional { font-weight: 300; color: var(--color-muted); }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="password"],
+input[type="number"], input[type="date"], input[type="search"], textarea, select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--field-border); border-radius: var(--radius-default);
+    background: var(--field-bg); font-family: var(--font); font-size: 14px; font-weight: 300; color: #333; line-height: 1.4;
+    box-shadow: none; transition: border-color .16s ease, background-color .16s ease;
+}
+input:hover, textarea:hover, select:hover { border-color: var(--field-border-hover); }
+/* Alleen de rand verkleurt bij focus: geen ring, geen schaduw */
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--field-focus); }
+input::placeholder, textarea::placeholder { font-family: var(--font); font-size: 14px; font-weight: 300; color: #333; opacity: 1; }
+textarea { min-height: 120px; resize: vertical; }
+
+/* Select met een eigen pijltje in de projectkleur (zelfde als Studentinhuren.nl) */
+select {
+    appearance: none;
+    padding-right: 44px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--color-primary) 50%),
+        linear-gradient(135deg, var(--color-primary) 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+/* Veld met een fout: rode rand, zodat je direct ziet welk veld het is */
+[aria-invalid="true"], [aria-invalid="true"]:hover { border-color: var(--field-error); }
+
+/* Checkbox en radio: native, in projectkleur. Label ernaast zonder kader. */
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; flex-shrink: 0; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
+.checkbox { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; font-size: 14px; font-weight: 600; }
+
+/* Opbouw */
+.form { padding: 24px; max-width: 680px; }
+.form + .form { margin-top: 24px; }
+.form__title { font-size: 20px; font-weight: 600; margin: 0 0 16px; }
+.form__section { font-size: 20px; font-weight: 600; line-height: 1.25; margin: 32px 0 16px; }
+.form__section-intro { margin: -10px 0 16px; font-size: 14px; color: var(--color-muted); }
+.field { margin-bottom: 20px; }
+.field__hint { margin: 4px 0 0; font-size: 13px; color: var(--color-muted); }
+.field__error { margin: 4px 0 0; font-size: 13px; color: #7F1D1D; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.form__note { margin: 12px 0 0; font-size: 13px; color: var(--color-muted); }
+
+/* Meldingen boven het formulier */
+.form-error { margin-bottom: 20px; padding: 12px 14px; border: 1px solid rgba(239, 68, 68, .35); background: rgba(239, 68, 68, .08); color: #7F1D1D; border-radius: 5px; font-size: 14px; }
+.form-success { margin-bottom: 20px; padding: 12px 14px; border: 1px solid rgba(34, 139, 87, .35); background: rgba(34, 139, 87, .08); color: #14532d; border-radius: 5px; font-size: 14px; }
+.form-success a { font-weight: 600; }
+
+/* Honeypot tegen spam: onzichtbaar voor bezoekers */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (max-width: 767px) { .form__row { grid-template-columns: 1fr; gap: 0; } }

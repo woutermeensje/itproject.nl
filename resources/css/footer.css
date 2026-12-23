@@ -1,0 +1,199 @@
+.site-footer {
+    /* Footer in de primaire kleur; tekst in wit en wit-tinten voor voldoende contrast. */
+    --footer-text: #ffffff;
+    --footer-muted: rgba(255, 255, 255, 0.78);
+    --footer-line: rgba(255, 255, 255, 0.16);
+
+    margin-top: 3.5rem;
+    background: var(--color-primary);
+    color: var(--footer-text);
+    font-size: 0.875rem;
+    font-weight: 300;
+}
+
+/* Alle tekst en links licht (300); alleen de koppen en de merknaam zijn dikker. */
+.site-footer a,
+.site-footer address {
+    font-weight: 300;
+}
+
+.footer-inner {
+    overflow-wrap: anywhere;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2.5rem;
+    width: min(1200px, 100% - 2 * clamp(1rem, 3vw, 3rem));
+    margin: 0 auto;
+    padding: 3.75rem 0 3.25rem;
+}
+
+/* Merknaam als tekst in plaats van het logo-plaatje. */
+/* Met .site-footer ervoor, zodat de regel voor links hierboven de merknaam niet dunner maakt. */
+.site-footer .footer-logo {
+    display: inline-block;
+    color: var(--footer-text);
+    font-family: var(--font);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.footer-tagline {
+    font-size: 15px;
+    max-width: 22rem;
+    margin: 0.75rem 0 0;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--footer-muted);
+}
+
+.footer-heading {
+    margin: 0 0 0.6rem;
+    line-height: 1.3;
+    font-family: var(--font);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--footer-text);
+}
+
+.footer-list {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--footer-muted);
+}
+
+/* Tweede kop in dezelfde kolom (Contact onder Bedrijfsgegevens). */
+.footer-heading--spaced {
+    margin-top: 1.5rem;
+}
+
+/* Snelkoppelingen naar de contactpagina en het projectformulier. */
+.footer-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.footer-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    /* Helder groen: genoeg contrast (ca. 3:1) op de blauwe footer. */
+    color: #86e05f;
+    font-size: 20px;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.footer-action:hover,
+.footer-action:focus-visible {
+    border-color: var(--footer-text);
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+.footer-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--footer-text);
+    font-size: inherit;
+    font-weight: 300;
+}
+
+address.footer-list, .footer-list li {
+    text-wrap: balance;
+}
+
+.footer-list i {
+    font-size: 1rem;
+    color: var(--footer-muted);
+    flex: none;
+}
+
+.footer-list a {
+    color: var(--footer-text);
+    transition: opacity .15s ease;
+}
+
+/* Geen onderstreping: hover via een lichte fade. */
+.footer-list a:hover,
+.footer-bottom a:hover {
+    opacity: .75;
+}
+
+.footer-list a:focus-visible,
+.footer-brand a:focus-visible {
+    outline: 2px solid var(--footer-text);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--footer-line);
+    /* Iets lichter dan de rest van de footer. */
+    background: color-mix(in srgb, var(--color-primary) 88%, white);
+}
+
+.footer-bottom p {
+    width: min(1200px, 100% - 2 * clamp(1rem, 3vw, 3rem));
+    margin: 0 auto;
+    padding: 1.25rem 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--footer-muted);
+}
+
+.footer-bottom a {
+    color: var(--footer-muted);
+}
+
+@media (max-width: 1100px) {
+    .footer-inner {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .footer-inner {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.5rem;
+        padding: 2.75rem 0 2.25rem;
+    }
+
+    /* Merk en tagline over de volle breedte; de lijsten daaronder in twee kolommen. */
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Houd namen, e-mailadres en de twee kolommen leesbaar op smalle telefoons. */
+@media (max-width: 430px) {
+    .footer-heading { font-size: min(4.8vw, 1.2rem); }
+    .footer-list { font-size: clamp(.875rem, 4vw, 1rem); }
+    .footer-list li:has(a[href^="mailto:"]) { display: block; font-size: min(4vw, 1rem); }
+    .footer-list .ph-envelope-simple { margin-right: .25rem; }
+}
