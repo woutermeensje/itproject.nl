@@ -6,6 +6,7 @@
     'ogImage' => null,
     'ogType' => 'website',
     'breadcrumbs' => [],
+    'showBreadcrumbs' => true, // false: de pagina zet het kruimelpad zelf neer (bijv. onder het introblok)
     'organization' => false,
 ])
 
@@ -20,6 +21,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="I0emfnkjrfkxvLOebYLVDnWbNucbHVyu2OPifL3TZcM">
     <title>{{ $pageTitle }}</title>
     @if ($description)
         <meta name="description" content="{{ $description }}">
@@ -89,7 +91,7 @@
     <a href="#inhoud" class="skip-link">Ga naar de inhoud</a>
     @include('partials.header')
     <main id="inhoud">
-        @if (count($breadcrumbs))
+        @if ($showBreadcrumbs && count($breadcrumbs))
             @include('partials.breadcrumbs', ['items' => $breadcrumbs])
         @endif
         {{ $slot }}

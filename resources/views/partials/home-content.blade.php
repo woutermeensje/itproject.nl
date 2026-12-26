@@ -19,9 +19,9 @@
                     {!! $section['body'] !!}
                 </div>
                 <div class="actions">
-                    {!! preg_replace('~(<a [^>]*>)\s*~', '$1<i class="ph ph-phone" aria-hidden="true"></i> ', $section['button'], 1) !!}
+                    {!! $section['button'] !!}
                     @if ($moreUrl = config('seo.card_links')[mb_strtolower($section['more'])] ?? null)
-                        <a href="{{ $moreUrl }}" class="btn btn-ghost"><i class="ph ph-folder-open" aria-hidden="true"></i> {{ $section['more'] }}</a>
+                        <a href="{{ $moreUrl }}" class="btn btn-ghost">{{ $section['more'] }}</a>
                     @endif
                 </div>
             </section>

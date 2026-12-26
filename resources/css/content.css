@@ -11,7 +11,7 @@
 .prose li { margin-bottom: 4px; }
 .prose strong, .prose b { font-weight: 600; }
 .prose a:not(.btn) { color: var(--color-primary); font-weight: 500; }
-.prose a:not(.btn):hover { color: var(--color-accent); }
+.prose a:not(.btn):hover { color: var(--color-violet); }
 .prose img { display: block; margin: 16px 0; border-radius: var(--radius); }
 .prose .btn { display: flex; width: fit-content; margin: 12px 0 16px; }
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; background: #fff; }
@@ -32,18 +32,25 @@
 .prose .content-blok > :last-child { margin-bottom: 0; }
 .prose .content-blok > img:last-child, .prose .content-blok > a:last-child img { margin-bottom: 0; }
 .prose > h1 { margin: 0 0 16px; font-size: 24px; }
-/* Logo's in een wit blok: geen extra kaders eromheen */
-.prose .content-blok .img-row img { border: 0; padding: 4px; }
 .prose .content-blok .img-row:last-child { margin-bottom: 0; }
 @media (max-width: 640px) { .content-blok { padding: 20px 16px; } }
 
 
 
-/* Rij met afbeeldingen, bijv. de logo's van opdrachtgevers */
-.prose .img-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 24px; }
-.prose .img-row img { margin: 0; width: 100%; height: 90px; object-fit: contain; background: #fff; border: 1px solid var(--color-border); padding: 10px; }
+/* Logo's van opdrachtgevers (homepage en dienstpagina's): elk logo in een eigen wit blok, in grijstinten; bij hover in de eigen kleur */
+.img-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.img-row img, .prose .img-row img { width: 100%; height: 110px; margin: 0; padding: 20px; object-fit: contain; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); filter: grayscale(1); transition: filter .2s ease; }
+.img-row img:hover { filter: none; }
+.prose .img-row { margin: 16px 0 24px; }
+@media (max-width: 1000px) { .img-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .img-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .prose .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; }
 .prose .card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
 .prose .card img { margin: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
 .prose .card h3 { margin: 0; padding: 12px 14px; font-size: 16px; }
 @media (max-width: 640px) { .prose .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+
+/* Twee blokken van 50% naast elkaar binnen de 1200px, bijv. tekst en formulier op /project-bespreken/ en /contact/ */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.split > .blok { max-width: none; padding: 24px; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }

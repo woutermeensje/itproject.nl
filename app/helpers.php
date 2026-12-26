@@ -283,3 +283,45 @@ if (! function_exists('home_sections')) {
         return $sections;
     }
 }
+
+if (! function_exists('service_sections')) {
+    /**
+     * Verdeelt de tekst van een dienstpagina over de landingspagina-opmaak:
+     * - intro: de eerste alinea, voor in het introblok (de <h1> en de knop erbij staan daar ook al);
+     * - clients: kop en logo's van opdrachtgevers;
+     * - body: de rest. Een eerste kop die gelijk is aan de paginatitel vervalt, want die staat al in het introblok.
+     *
+     * De vaste blokken Contact, Planning, Tarieven en Ons team onderaan de oude pagina's tonen we niet: de zijbalk vervangt ze.
+     *
+     * @return array{intro: string, clients: string, body: string}
+     */
+    function service_sections(string $html, string $title): array
+    {
+        $plain = fn (string $text): string => trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5));
+        $sections = ['intro' => '', 'clients' => '', 'body' => ''];
+
+        foreach (preg_split('~(?=<h2(?:\s[^>]*)?>)~', $html) as $index => $part) {
+            $heading = preg_match('~^<h2[^>]*>(.*?)</h2>~s', $part, $match) ? $plain($match[1]) : '';
+
+            if ($index === 0) {
+                $part = preg_replace(['~<h1[^>]*>.*?</h1>~s', '~<a [^>]*class="btn[^>]*>.*?</a>~s'], '', $part);
+                if (preg_match('~^\s*<p>(.*?)</p>~s', $part, $match)) {
+                    $sections['intro'] = $plain($match[1]);
+                    $part = substr($part, strlen($match[0]));
+                }
+            } elseif (str_contains($part, 'class="img-row"')) {
+                $sections['clients'] .= trim($part);
+
+                continue;
+            } elseif (in_array(mb_strtolower($heading), ['contact', 'planning', 'tarieven', 'ons team'], true)) {
+                continue;
+            } elseif ($sections['body'] === '' && mb_strtolower($heading) === mb_strtolower($title)) {
+                $part = substr($part, strlen($match[0]));
+            }
+
+            $sections['body'] .= trim($part);
+        }
+
+        return $sections;
+    }
+}

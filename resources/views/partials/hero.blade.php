@@ -7,7 +7,8 @@
             <p class="hero__intro">{{ $lead }}</p>
         @endif
         <div class="hero__actions">
-            <a href="{{ site_url('project-bespreken') }}" class="btn btn-accent"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Project bespreken</a>
+            <a href="{{ site_url('informatie-aanvragen') }}" class="btn btn-accent">Informatie aanvragen</a>
+            <a href="{{ site_url('diensten') }}" class="btn btn-violet">Diensten</a>
         </div>
     </div>
 

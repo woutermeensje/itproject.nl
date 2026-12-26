@@ -1,7 +1,7 @@
 .site-footer {
     /* Footer in de primaire kleur; tekst in wit en wit-tinten voor voldoende contrast. */
     --footer-text: #ffffff;
-    --footer-muted: rgba(255, 255, 255, 0.78);
+    --footer-muted: rgba(255, 255, 255, 0.82);
     --footer-line: rgba(255, 255, 255, 0.16);
 
     margin-top: 3.5rem;
@@ -89,8 +89,7 @@
     height: 38px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 5px;
-    /* Helder groen: genoeg contrast (ca. 3:1) op de blauwe footer. */
-    color: #86e05f;
+    color: var(--color-accent);
     font-size: 20px;
     transition: background-color .15s ease, border-color .15s ease;
 }
@@ -142,8 +141,7 @@ address.footer-list, .footer-list li {
 
 .footer-bottom {
     border-top: 1px solid var(--footer-line);
-    /* Iets lichter dan de rest van de footer. */
-    background: color-mix(in srgb, var(--color-primary) 88%, white);
+    background: var(--color-slate);
 }
 
 .footer-bottom p {

@@ -56,6 +56,6 @@
         @error('message')<p class="field__error" id="message-error">{{ $message }}</p>@enderror
     </div>
     <div class="form__actions">
-        <button type="submit" class="btn btn-primary"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i> Versturen</button>
+        <button type="submit" class="btn btn-primary">Versturen</button>
     </div>
 </form>

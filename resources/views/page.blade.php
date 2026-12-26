@@ -1,5 +1,7 @@
 @php
     $isHome = $page->isHome();
+    $service = config('site.services')[$page->path] ?? null;
+    $breadcrumbs = $isHome ? [] : page_breadcrumbs($page);
     // SEO uit config/seo.php gaat voor; daarna wat Yoast had (zie SEO.md).
     $seo = config('seo.pages')[$page->path] ?? [];
     $title = $seo['title'] ?? $page->title.' - '.config('site.name');
@@ -12,8 +14,16 @@
     $content = page_html($page->content, keepFirstH1: ! $isHome);
     $contentHasH1 = str_contains($content, '<h1');
     $hasContent = trim(strip_tags($content)) !== '' || str_contains($content, '<img');
+    // Deze twee pagina's hebben dezelfde inhoud: zelfde tekst, zelfde formulier met onderwerpkeuze.
+    $isRequestPage = in_array($page->path, ['project-bespreken', 'informatie-aanvragen'], true);
+    // Tekst links, formulier rechts. Op /contact/ staat het formulier er altijd, ook al had de oude site dat daar niet.
+    $isSplit = $page->path === 'contact' || ($isRequestPage && $page->has_form && $contentHasH1);
+    if ($isSplit && ! $contentHasH1) {
+        // De paginatitel komt in het linkerblok; een eerste kop met dezelfde tekst vervalt, anders staat die er dubbel.
+        $content = '<h1>'.e($page->title).'</h1>'.preg_replace('~^\s*<h2>\s*'.preg_quote(e($page->title), '~').'\s*</h2>~iu', '', $content);
+    }
 @endphp
-<x-layouts.app :title="$title" :description="$description" :canonical="$page->url()" :noindex="$page->isNoindex()" :og-image="$ogImage" :breadcrumbs="$isHome ? [] : page_breadcrumbs($page)" :organization="$isHome">
+<x-layouts.app :title="$title" :description="$description" :canonical="$page->url()" :noindex="$page->isNoindex()" :og-image="$ogImage" :breadcrumbs="$breadcrumbs" :show-breadcrumbs="! $service" :organization="$isHome">
     @if ($isHome)
         @include('partials.hero', [
             'title' => $page->title,
@@ -25,6 +35,16 @@
 
     @if ($isHome)
         @include('partials.home-content', ['sections' => home_sections($content)])
+    @elseif ($service)
+        @include('partials.service-page', ['sections' => service_sections($content, $page->title)])
+    @elseif ($isSplit)
+        {{-- Tekst en formulier als twee blokken naast elkaar --}}
+        <article class="section">
+            <div class="container split">
+                <section class="blok content-blok prose">{!! $content !!}</section>
+                @include('partials.contact-form', ['source' => $page->url(), 'withSubject' => $isRequestPage])
+            </div>
+        </article>
     @else
     <article class="section">
         <div class="container">
@@ -35,20 +55,19 @@
             @if ($hasContent)
                 <div class="prose">{!! content_blocks($content) !!}</div>
             @else
-                {{-- Lege pagina in WordPress: niet leeg laten, wel duidelijk zijn. --}}
-                <p class="empty blok content-blok">Op deze pagina komt binnenkort meer informatie. Wil je nu al iets weten? Bel <a href="tel:{{ config('site.company.phone_link') }}">{{ config('site.company.phone') }}</a> of <a href="{{ site_url('project-bespreken') }}">bespreek je project</a>.</p>
+                <div class="blok content-blok">@include('partials.empty-page')</div>
             @endif
         </div>
     </article>
     @endif
 
-    @if ($page->has_form)
+    @if ($page->has_form && ! $isSplit && ! $service)
         <section class="section section--tight">
             <div class="container">
-                @include('partials.contact-form', ['source' => $page->url(), 'withSubject' => $page->path === 'project-bespreken'])
+                @include('partials.contact-form', ['source' => $page->url(), 'withSubject' => $isRequestPage])
             </div>
         </section>
-    @elseif (! $isHome && $page->path !== 'contact')
+    @elseif (! $isHome && ! $isSplit && ! $service)
         @include('partials.cta')
     @endif
 </x-layouts.app>

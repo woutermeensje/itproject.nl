@@ -8,16 +8,20 @@
 @import './forms.css';
 @import './content.css';
 @import './home.css';
+@import './service.css';
 
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-/* ITproject.nl gebruikt dezelfde primaire kleuren als Student Inhuren. */
+/* Kleurenpalet "Twilight Bloom": donkerblauw voor vlakken, roze voor knoppen,
+   de drie tussenkleuren voor hover, randen en alternatieve knoppen. */
 :root {
-    --color-primary: #3f7296;
-    --color-primary-dark: #2f5f80;
-    --color-primary-tint: rgba(63, 114, 150, .14);
-    --color-accent: #FF8200;         /* oranje */
+    --color-primary: #0d4771;        /* donkerblauw: hero, footer, CTA-blokken, links */
+    --color-slate: #445781;          /* grijsblauw: hover in het menu, onderbalk footer */
+    --color-violet: #7b6992;         /* paars: alternatieve knoppen, iconen, hover van links */
+    --color-accent-hover: #b17aa2;   /* mauve: hover van roze knoppen */
+    --color-accent: #e88bb3;         /* roze: knoppen */
+    --color-on-accent: #0b2239;      /* tekst op roze en mauve; wit is daar niet leesbaar genoeg */
     --color-bg: #FBFAF8;
     --color-border: #dedede;
     --color-text: #333333;
@@ -43,7 +47,8 @@ a, a:hover, a:focus { text-decoration: none; color: inherit; }
 
 img { max-width: 100%; height: auto; }
 
-.container { width: min(1200px, 100% - 32px); margin-inline: auto; }
+/* max-width: none, anders maakt Tailwind (dat ook een .container heeft) hem op kleinere schermen smaller */
+.container { width: min(1200px, 100% - 32px); max-width: none; margin-inline: auto; }
 
 .blok {
     background: #fff;
@@ -78,7 +83,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; color: #1f1d2b; margin: 0; 
     display: flex;
     height: 500px;
     overflow: hidden;
-    background: var(--color-primary-dark);
+    background: var(--color-primary);
     border-bottom: 1px solid var(--color-border);
 }
 .hero__left {
@@ -92,7 +97,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; color: #1f1d2b; margin: 0; 
     padding: 48px 56px 48px max(16px, (100% - 1200px) / 2);
     color: #fff;
 }
-.hero__title { font-size: 32px; font-weight: 600; line-height: 1.1; color: #fff; margin: 0 0 16px; }
+.hero__title { font-family: var(--font); font-size: 32px; font-weight: 700; line-height: 1.1; color: #fff; margin: 0 0 16px; }
 .hero__intro { margin: 0 0 28px; max-width: 52ch; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255, 255, 255, .92); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__image {
@@ -112,7 +117,12 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; color: #1f1d2b; margin: 0; 
 .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; }
 .cta h2 { font-size: 20px; }
 .cta p { margin: 6px 0 0; }
-.cta p a { color: var(--color-primary); font-weight: 500; }
+.cta p a { font-weight: 500; }
+
+/* CTA-blokken: donkerblauw vlak, zodat de roze knop eruit springt */
+.blok:is(.cta, .home-cta) { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.blok:is(.cta, .home-cta) h2 { color: #fff; }
+.blok:is(.cta, .home-cta) p a:not(.btn):hover { opacity: .75; }
 
 .empty { color: var(--color-muted); }
 .empty a { color: var(--color-primary); font-weight: 500; }

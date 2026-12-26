@@ -45,7 +45,7 @@
 .network-bar a:is(:hover, :focus-visible),
 .site-menu a:is(:hover, :focus-visible, .is-active, [aria-current]),
 .mobile-menu__list :is(a, summary):hover,
-.mobile-menu__contact a:hover { color: var(--color-primary-dark); }
+.mobile-menu__contact a:hover { color: var(--color-violet); }
 
 .site-header__bar { min-height: 72px; gap: 20px; font-size: 15px; font-weight: 500; line-height: 1.2; }
 /* Logo: alleen tekst, in de themakleur */
@@ -123,12 +123,11 @@
     border-radius: var(--radius);
     transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-a.menu-button { color: #fff; background: var(--color-primary-dark); }
-a.menu-button:is(:hover, :focus-visible) { background: #274f6b; }
-a.menu-button--outline { color: var(--color-primary-dark); background: #fff; border: 1px solid #c9d9e5; }
-a.menu-button--outline:is(:hover, :focus-visible) { color: #244f6d; border-color: #a9c1d2; background: #f7fafc; }
-.site-header .menu-button { min-height: 48px; padding-inline: 18px; background: var(--color-primary); }
-.site-header .menu-button:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--color-primary) 86%, black); }
+a.menu-button { color: var(--color-on-accent); background: var(--color-accent); }
+a.menu-button:is(:hover, :focus-visible) { background: var(--color-accent-hover); }
+a.menu-button--outline { color: var(--color-slate); background: #fff; border: 1px solid var(--color-violet); }
+a.menu-button--outline:is(:hover, :focus-visible) { color: #fff; background: var(--color-violet); }
+.site-header .menu-button { min-height: 48px; padding-inline: 18px; }
 
 .site-header__toggle, .mobile-menu__close {
     display: flex;
@@ -216,8 +215,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     .site-menu, .site-header__actions::before { display: none; }
     .site-header__toggle { display: flex; }
     .site-header__actions { margin-left: auto; }
-    .site-header .menu-button { min-height: 40px; padding-inline: 14px; background: var(--color-primary-dark); }
-    .site-header .menu-button:is(:hover, :focus-visible) { background: #274f6b; }
+    .site-header .menu-button { min-height: 40px; padding-inline: 14px; }
 }
 @media (max-width: 767px) {
     .network-bar__inner { width: max-content; min-width: 100%; min-height: 36px; margin: 0; padding-inline: 16px; justify-content: flex-start; }

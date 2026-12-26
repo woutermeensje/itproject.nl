@@ -129,6 +129,33 @@ class SiteTest extends TestCase
         $this->get('/kabels/')->assertDontSee('class="cards"', false)->assertSee('<p>Lange tekst</p>', false);
     }
 
+    public function test_every_service_page_has_hero_text_and_sidebar(): void
+    {
+        Page::query()->delete();
+        $this->seed();
+        $menu = collect(config('site.menu'))->firstWhere('url', '/diensten/')['children'];
+        $this->assertEqualsCanonicalizing(array_map(fn ($item) => trim($item['url'], '/'), $menu), array_keys(config('site.services')));
+
+        foreach (config('site.services') as $path => $service) {
+            $this->assertFileExists(public_path($service['image']));
+            $title = Page::where('path', $path)->value('title');
+            $html = $this->get("/{$path}/")->assertOk()
+                ->assertSeeInOrder(['<h1 class="hero__title">'.$title, 'dé partner bij de uitrol', 'aria-label="Kruimelpad"', 'service__main', 'id="contactformulier"', 'Onze diensten', 'Projecten', 'Tarieven'], false)
+                ->assertDontSee('<h2>'.$title.'</h2>', false)
+                ->assertDontSee('Heb je te maken met de aanschaf van nieuwe computers')
+                ->getContent();
+
+            foreach (['<h1', 'id="contactformulier"', 'aria-label="Kruimelpad"', '"BreadcrumbList"'] as $once) {
+                $this->assertSame(1, substr_count($html, $once), "{$path}: {$once}");
+            }
+            $sidebar = substr($html, strpos($html, 'service__links'), 1500);
+            $this->assertStringNotContainsString('href="/'.$path.'/"', $sidebar);
+        }
+
+        $this->get('/hardware-uitrol/')->assertSeeText('Waarom een hardware-uitrol uitbesteden?')->assertSeeText('Pilot inplannen?')->assertSee('Logo van HagaZiekenhuis');
+        $this->get('/hardware-transport/')->assertSee('binnenkort meer informatie');
+    }
+
     public function test_empty_page_shows_a_message_instead_of_nothing(): void
     {
         $this->get('/pos-laten-vervangen/')->assertSee('binnenkort meer informatie');
@@ -139,6 +166,22 @@ class SiteTest extends TestCase
         $this->get('/project-bespreken/')->assertSee('Waar wil je het over hebben?');
         $this->get('/cablemanagement/')->assertSee('Stuur ons een bericht')->assertDontSee('Waar wil je het over hebben?');
         $this->get('/montage/')->assertDontSee('Stuur ons een bericht');
+    }
+
+    public function test_project_bespreken_and_informatie_aanvragen_have_the_same_content(): void
+    {
+        Page::query()->delete();
+        $this->seed();
+
+        $main = function (string $path): string {
+            $html = $this->get("/{$path}/")->assertOk()->assertSee('Waar wil je het over hebben?')->getContent();
+            preg_match('~<article class="section">.*?</article>~s', $html, $match);
+
+            // Alleen de pagina waar het bericht vandaan komt (en het CSRF-token) mag verschillen.
+            return preg_replace(['~name="source_url" value="[^"]*"~', '~name="_token" value="[^"]*"~'], '', $match[0]);
+        };
+
+        $this->assertSame($main('project-bespreken'), $main('informatie-aanvragen'));
     }
 
     public function test_old_email_in_wordpress_content_becomes_contact_email(): void
@@ -208,6 +251,19 @@ class SiteTest extends TestCase
         $this->get('/recruitment-blogs/')->assertStatus(410)->assertSee('noindex', false);
         $this->get('/vacatures/')->assertOk()->assertSee('<h1 class="page-title">Vacatures</h1>', false)->assertSee('noindex', false);
         $this->get('/sitemap.xml')->assertDontSee('vacatures')->assertDontSee('werken-bij');
+    }
+
+    public function test_contact_page_shows_details_and_form_side_by_side(): void
+    {
+        Page::create(['wp_id' => 11, 'path' => 'contact', 'title' => 'Contact', 'content' => '<h2>Contact</h2><p>Bel ons</p>', 'has_form' => false]);
+
+        $html = $this->get('/contact/')->assertOk()
+            ->assertSeeInOrder(['class="container split"', '<h1>Contact</h1>', 'Bel ons', 'id="contactformulier"'], false)
+            ->assertDontSee('<h2>Contact</h2>', false)
+            ->getContent();
+
+        $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertSame(1, substr_count($html, 'id="contactformulier"'));
     }
 
     public function test_noindex_from_seo_config_overrides_yoast(): void

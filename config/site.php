@@ -53,6 +53,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Dienstpagina's: pagina's met de landingspagina-opmaak
+    |--------------------------------------------------------------------------
+    |
+    | Introblok zoals op de homepage, daaronder links de tekst en rechts de zijbalk
+    | (partials/service-page.blade.php). Sleutel = pad van de pagina.
+    |
+    */
+
+    'services' => [
+        'hardware-uitrol' => ['image' => '/images/hardware-uitpakken-kantoor-768.webp', 'alt' => 'Medewerker in ITproject.nl-shirt pakt nieuwe hardware uit op een kantoorvloer'],
+        'hardware-inventarisatie' => ['image' => '/images/werkplek-twee-monitoren-kantoor-768.webp', 'alt' => 'Bureau met twee monitoren, een laptop, toetsenbord en muis in een kantoor'],
+        'hardware-transport' => ['image' => '/images/kantoorverhuizing-rolcontainer-dozen-1024.webp', 'alt' => 'Kantoor tijdens een verhuizing, met een rolcontainer vol dozen in de gang'],
+        'cablemanagement' => ['image' => '/images/kabels-wegwerken-onder-bureau-768.webp', 'alt' => 'Monteur ligt onder een bureau en werkt kabels weg in een kabelgoot'],
+        'floorwalkers' => ['image' => '/images/floorwalker-helpt-medewerker-768.webp', 'alt' => 'Floorwalker helpt een medewerker met nieuwe software op zijn computer'],
+        'software-migratie' => ['image' => '/images/itproject-team-overleg-opdrachtgever-1024.webp', 'alt' => 'Twee medewerkers in ITproject.nl-shirts in overleg met een opdrachtgever op kantoor'],
+        'hardware-migratie' => ['image' => '/images/bureaus-dubbele-monitoren-1024.webp', 'alt' => 'Rij bureaus met dubbele monitoren en toetsenborden in een kantoor'],
+    ],
+
+    // Intro in het introblok van een dienstpagina die zelf nog geen tekst heeft: dezelfde zin als op de andere dienstpagina's.
+    'service_intro' => 'ITProject.nl is dé partner bij de uitrol, migratie en installatie van nieuwe hardware en IT. Bekijk hieronder de mogelijkheden om dit aan het team van ITproject.nl uit te besteden.',
+
+    /*
+    |--------------------------------------------------------------------------
     | Hoofdmenu (zelfde als de WordPress-site)
     |--------------------------------------------------------------------------
     */
