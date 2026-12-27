@@ -31,7 +31,7 @@
     @if ($isHome)
         @include('partials.hero', [
             'title' => $page->title,
-            'lead' => 'Jouw IT werkzaamheden uitbesteden? Bekijk de mogelijkheden via het team van ITproject.nl.',
+            'lead' => 'Je IT project uitbesteden? Het team van ITproject.nl verzorgt hardware uitrol, migraties, ICT verhuizingen en floorwalkers.',
             'image' => $body->hero['image'],
             'imageAlt' => $body->hero['alt'],
         ])
