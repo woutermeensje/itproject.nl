@@ -119,7 +119,7 @@ class SiteTest extends TestCase
     public function test_image_with_heading_becomes_cards(): void
     {
         Page::create(['wp_id' => 7, 'path' => 'diensten', 'title' => 'Diensten', 'content' => '<h1>Onze Diensten</h1><img src="/a.jpg" alt="A"><h2>Floorwalkers</h2><img src="/b.jpg" alt="B"><h2>Hardware uitrol</h2>']);
-        $html = $this->get('/diensten/')->assertSee('<div class="cards"><div class="card"><img decoding="async" src="/a.jpg" alt="A"><h3><a href="/floorwalkers/">Floorwalkers</a></h3></div>', false)->getContent();
+        $html = $this->get('/diensten/')->assertSee('<div class="cards"><div class="card"><img decoding="async" src="/a.jpg" alt="A"><h2><a href="/floorwalkers/">Floorwalkers</a></h2></div>', false)->getContent();
         $this->assertSame(2, substr_count($html, 'class="card"'));
     }
 
@@ -263,6 +263,25 @@ class SiteTest extends TestCase
             ->getContent();
 
         $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertSame(1, substr_count($html, 'id="contactformulier"'));
+    }
+
+    public function test_planning_displays_contact_details_next_to_one_form(): void
+    {
+        Page::query()->delete();
+        $this->seed();
+        config(['site.company.email' => 'planning@voorbeeld.nl']);
+
+        $html = $this->get('/planning/')->assertOk()
+            ->assertSeeInOrder([
+                'class="container split"', '<h1>Planning</h1>', 'Heb je vragen over de planning?',
+                'href="tel:+31852392040"', 'href="mailto:planning@voorbeeld.nl"',
+                config('site.company.address'), config('site.company.hours'),
+                'id="contactformulier"', 'name="source_url" value="http://localhost/planning/"',
+            ], false)
+            ->assertDontSee('<h2>Planning</h2>', false)
+            ->getContent();
+
         $this->assertSame(1, substr_count($html, 'id="contactformulier"'));
     }
 

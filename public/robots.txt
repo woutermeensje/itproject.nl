@@ -1,4 +1,5 @@
+# Ook toegankelijk voor OAI-SearchBot, ChatGPT-User, Claude-SearchBot en Claude-User.
 User-agent: *
-Disallow:
+Allow: /
 
 Sitemap: https://itproject.nl/sitemap.xml

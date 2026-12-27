@@ -13,6 +13,14 @@
     </div>
 
     @if ($image)
-        <img class="hero__image" src="{{ $image }}" alt="{{ $imageAlt ?? '' }}" width="1400" height="933" fetchpriority="high" decoding="async">
+        @php
+            [$width, $height] = getimagesize(public_path($image));
+            $smallImage = preg_replace('~-\d+\.webp$~', '-640.webp', $image);
+        @endphp
+        <img class="hero__image" src="{{ $image }}" alt="{{ $imageAlt ?? '' }}"
+            @if ($smallImage !== $image && is_file(public_path($smallImage)))
+                srcset="{{ $smallImage }} 640w, {{ $image }} {{ $width }}w" sizes="55vw"
+            @endif
+            width="{{ $width }}" height="{{ $height }}" fetchpriority="high" decoding="async">
     @endif
 </section>

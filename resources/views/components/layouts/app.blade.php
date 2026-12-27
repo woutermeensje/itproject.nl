@@ -4,6 +4,9 @@
     'canonical' => null,
     'noindex' => false,
     'ogImage' => null,
+    'ogImageAlt' => null,
+    'pageType' => 'WebPage',
+    'serviceName' => null,
     'ogType' => 'website',
     'breadcrumbs' => [],
     'showBreadcrumbs' => true, // false: de pagina zet het kruimelpad zelf neer (bijv. onder het introblok)
@@ -14,6 +17,9 @@
     $pageTitle = $title ?: config('site.name');
     $canonicalUrl = $canonical ?? rtrim(url()->current(), '/').'/';
     $ogImageUrl = $ogImage ? (str_starts_with($ogImage, 'http') ? $ogImage : url($ogImage)) : null;
+    $ogImageAlt ??= $ogImage === config('seo.default_image') ? config('seo.default_image_alt') : null;
+    $imageSize = $ogImage && str_starts_with($ogImage, '/images/') && is_file(public_path($ogImage))
+        ? getimagesize(public_path($ogImage)) : null;
     $company = config('site.company');
 @endphp
 <!DOCTYPE html>
@@ -28,8 +34,12 @@
     @endif
     @if ($noindex)
         <meta name="robots" content="noindex, follow">
-    @else
+    @endif
+    @if ($canonical)
         <link rel="canonical" href="{{ $canonicalUrl }}">
+    @endif
+    @if (! $noindex)
+        <link rel="describedby" type="text/plain" href="{{ route('llms') }}">
     @endif
     <meta property="og:locale" content="nl_NL">
     <meta property="og:site_name" content="{{ config('site.name') }}">
@@ -41,6 +51,14 @@
     <meta property="og:url" content="{{ $canonicalUrl }}">
     @if ($ogImageUrl)
         <meta property="og:image" content="{{ $ogImageUrl }}">
+        @if ($imageSize)
+            <meta property="og:image:width" content="{{ $imageSize[0] }}">
+            <meta property="og:image:height" content="{{ $imageSize[1] }}">
+            <meta property="og:image:type" content="{{ $imageSize['mime'] }}">
+        @endif
+        @if ($ogImageAlt)
+            <meta property="og:image:alt" content="{{ $ogImageAlt }}">
+        @endif
     @endif
     <meta name="twitter:card" content="{{ $ogImageUrl ? 'summary_large_image' : 'summary' }}">
     <meta name="twitter:title" content="{{ $pageTitle }}">
@@ -49,41 +67,15 @@
     @endif
     @if ($ogImageUrl)
         <meta name="twitter:image" content="{{ $ogImageUrl }}">
+        @if ($ogImageAlt)
+            <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
+        @endif
     @endif
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/fonts/Balgin-Bold.woff2" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @if (count($breadcrumbs))
-        <script type="application/ld+json">{!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => collect([['label' => 'Home', 'url' => site_url()], ...$breadcrumbs])
-                ->values()
-                ->map(fn ($crumb, $i) => array_filter([
-                    '@type' => 'ListItem',
-                    'position' => $i + 1,
-                    'name' => $crumb['label'],
-                    'item' => $crumb['url'] ?? null,
-                ]))->all(),
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-    @endif
-    @if ($organization)
-        @php(preg_match('~^(.+?),\s*(\d{4}\s?[A-Z]{2})\s+(.+)$~', $company['address'], $address))
-        <script type="application/ld+json">{!! json_encode(array_filter([
-            '@context' => 'https://schema.org',
-            '@type' => 'Organization',
-            'name' => $company['name'],
-            'url' => site_url(),
-            'email' => $company['email'],
-            'telephone' => $company['phone_link'],
-            'address' => $address ? [
-                '@type' => 'PostalAddress',
-                'streetAddress' => $address[1],
-                'postalCode' => $address[2],
-                'addressLocality' => $address[3],
-                'addressCountry' => 'NL',
-            ] : null,
-        ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @if (! $noindex)
+        @include('partials.structured-data')
     @endif
     {{ $head ?? '' }}
 </head>

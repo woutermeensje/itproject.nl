@@ -19,57 +19,68 @@ return [
 
     // Standaard deelafbeelding (og:image) voor pagina's zonder eigen afbeelding.
     'default_image' => '/images/homepage-itproject.webp',
+    'default_image_alt' => 'Team van ITproject.nl aan het werk op een kantoor',
+    'home_feature_image' => '/images/itproject-team-overleg-opdrachtgever-1024.webp',
 
     'pages' => [
         '' => [
-            'title' => 'IT werkzaamheden en projecten uitbesteden - ITproject.nl',
-            'description' => 'Besteed IT werkzaamheden uit aan ITproject.nl: hardware plaatsen en verhuizen, kabels wegwerken en floorwalkers inzetten bij een migratie.',
+            'title' => 'IT-projecten en werkzaamheden uitbesteden - ITproject.nl',
+            'description' => 'Besteed je IT-project uit aan ITproject.nl. We plaatsen en verhuizen hardware, werken kabels weg en zetten floorwalkers in bij een migratie.',
         ],
         'bureaukabels-laten-wegwerken' => [
-            'title' => 'Bureaukabels laten wegwerken - ITproject.nl',
+            'title' => 'Bureaukabels laten wegwerken in kabelgoten - ITproject.nl',
             'description' => 'Laat losse bureaukabels wegwerken met kabelgoten, kabelklemmen en geleiders. Inclusief advies over elektrificatie en de indeling van de bekabeling.',
         ],
         'cablemanagement' => [
             'title' => 'Cablemanagement uitbesteden - ITproject.nl',
-            'description' => 'Losse kabels onder bureaus of een wirwar aan snoeren? Wij koppelen werkplekken los, werken kabels netjes weg en sluiten alles weer aan en testen het.',
+            'description' => 'Wil je cablemanagement uitbesteden? We koppelen apparatuur op je werkplekken los, werken de kabels weg, sluiten alles weer aan en testen de aansluitingen.',
         ],
         'contact' => [
             'noindex' => false, // stond in Yoast op noindex; geïndexeerd voor zoekopdrachten op de merknaam
-            'title' => 'Contact - ITproject.nl',
-            'description' => 'Bel 085 239 2040 of mail '.env('CONTACT_EMAIL', 'projecten@itproject.nl').', op werkdagen van 08.00 tot 18.00 uur. Je vindt ons aan de Veenland 31 in Wateringen.',
+            'title' => 'Contact en openingstijden in Wateringen - ITproject.nl',
+            'description' => 'Neem contact op via 085 239 2040 of '.env('CONTACT_EMAIL', 'projecten@itproject.nl').'. Je bereikt ons op werkdagen van 08.00 tot 18.00 uur in Wateringen.',
         ],
         'diensten' => [
-            'title' => 'Diensten: hardware, kabels en migraties - ITproject.nl',
-            'description' => 'Alle diensten op een rij: werkplekverhuizingen, hardware migratie en uitrol, cablemanagement, floorwalkers, software migratie en hardware transport.',
+            'title' => 'IT-diensten voor werkplekken en migraties - ITproject.nl',
+            'description' => 'Kies de IT-diensten voor je project. Je vindt hier hulp bij werkplekverhuizingen, hardware-uitrol, kabelmanagement en softwaremigraties.',
         ],
         'floorwalkers' => [
             'title' => 'Floorwalkers inhuren bij een migratie - ITproject.nl',
             'description' => 'Floorwalkers begeleiden medewerkers op de werkvloer bij een overstap naar nieuwe software, zoals een ERP-systeem, Microsoft 365 of een kassasysteem.',
         ],
         'hardware-inventarisatie' => [
-            'title' => 'Hardware inventarisatie laten uitvoeren - ITproject.nl',
-            'description' => 'Weet wat er op elke locatie staat vóór een verhuizing, migratie of vervangingsronde. Wij controleren, registreren en leggen alle hardware vast.',
+            'title' => 'Hardware-inventarisatie per locatie - ITproject.nl',
+            'description' => 'Laat een hardware-inventarisatie uitvoeren vóór je verhuizing of migratie. We controleren en registreren de apparatuur per locatie.',
         ],
         'hardware-migratie' => [
-            'title' => 'Hardware migratie laten uitvoeren - ITproject.nl',
-            'description' => 'Wij ontkoppelen je bestaande hardware, plaatsen de nieuwe apparatuur en werken kabels netjes weg. Van planning en demontage tot oplevering.',
+            'title' => 'Hardwaremigratie voor je werkplekken - ITproject.nl',
+            'description' => 'Bij een hardwaremigratie koppelen we je huidige apparatuur los, plaatsen we nieuwe hardware en werken we de kabels weg per werkplek.',
         ],
         'hardware-transport' => [
             'title' => 'Hardware transport - ITproject.nl',
         ],
         'hardware-uitrol' => [
-            'title' => 'Hardware uitrol uitbesteden - ITproject.nl',
-            'description' => 'Nieuwe hardware uitrollen op meerdere locaties of in een groot pand? Wij helpen met planning, plaatsing, cablemanagement, installatie en personalisering.',
+            'title' => 'Hardware-uitrol op één of meer locaties - ITproject.nl',
+            'description' => 'Plan je een hardware-uitrol in een groot pand of op meerdere locaties? We helpen je met de planning, plaatsing, installatie en bekabeling.',
         ],
         'ict-verhuizing' => [
-            'title' => 'ICT verhuizing laten uitvoeren - ITproject.nl',
-            'description' => 'Wij verhuizen hardware, schermen en bekabeling, binnen je kantoor of naar een nieuwe locatie. Inclusief labeling, aansluiten en testen per werkplek.',
+            'title' => 'ICT-verhuizing van apparatuur en kabels - ITproject.nl',
+            'description' => 'Bij je ICT-verhuizing verplaatsen we hardware, schermen en bekabeling naar de nieuwe locatie. We labelen, sluiten aan en testen per werkplek.',
         ],
         'informatie-aanvragen' => [
             'title' => 'Informatie aanvragen - ITproject.nl',
         ],
         'merken' => [
-            'title' => 'Merken: Bachmann, Euroseats en A&H Meyer - ITproject.nl',
+            'title' => 'Merken Bachmann, Euroseats en A&H Meyer - ITproject.nl',
+            'description' => 'Op deze pagina vind je de merken Bachmann, Euroseats en A&H Meyer. Heb je vragen over een merk voor je project? Neem contact op met ITproject.nl.',
+        ],
+        'ons-team' => [
+            'title' => 'Ons team voor IT-projecten en hardware - ITproject.nl',
+            'description' => 'Het team van ITproject.nl helpt bij de uitrol, migratie en installatie van hardware. Bekijk de opdrachtgevers en bespreek je IT-project.',
+        ],
+        'planning' => [
+            'title' => 'Planning van je IT-project bespreken - ITproject.nl',
+            'description' => 'Heb je vragen over de planning van je IT-project of zoek je extra ondersteuning? Stuur een bericht of bespreek je planning met ITproject.nl.',
         ],
         'producten' => [
             'title' => 'Cable management producten - ITproject.nl',
@@ -84,15 +95,15 @@ return [
         ],
         'projecten' => [
             'title' => 'Projecten en opdrachtgevers - ITproject.nl',
-            'description' => 'Voorbeelden van projecten voor Kinderopvang 2Samen, Brainwash, Gemeente Waterland en Museum Opsolder, met logo\'s van onze opdrachtgevers.',
+            'description' => 'Bekijk de projecten voor onder meer Brainwash en Gemeente Waterland. Lees hoe we bij Kinderopvang 2Samen circa 250 werkplekken vervingen.',
         ],
         'software-migratie' => [
-            'title' => 'Software migratie uitbesteden - ITproject.nl',
-            'description' => 'Overstappen op ERP, CRM of Microsoft 365? Wij helpen met installatie en configuratie, testen koppelingen en begeleiden je eindgebruikers.',
+            'title' => 'Softwaremigratie naar ERP of Microsoft 365 - ITproject.nl',
+            'description' => 'Bij je softwaremigratie naar ERP, CRM of Microsoft 365 helpen we met installatie en configuratie. We testen koppelingen en begeleiden je medewerkers.',
         ],
         'werkplek-inrichting' => [
-            'title' => 'Werkplek inrichting met IT en kabels - ITproject.nl',
-            'description' => 'Wij plaatsen en sluiten werkplekken aan: monitoren en monitorarmen, laptops en dockingstations, flexplekken en cablemanagement. Alles getest opgeleverd.',
+            'title' => 'Werkplekinrichting met IT en bekabeling - ITproject.nl',
+            'description' => 'Besteed je werkplekinrichting uit. We plaatsen monitoren, monitorarmen en dockingstations, werken kabels weg en testen de aansluitingen.',
         ],
         // Eigen pagina (geen WordPress). Noindex tot de tekst erop staat: dan 'noindex' weghalen.
         'vacatures' => [
@@ -100,8 +111,8 @@ return [
             'title' => 'Vacatures - ITproject.nl',
         ],
         'werkplek-verhuizing' => [
-            'title' => 'Werkplek verhuizing - ITproject.nl',
-            'description' => 'Complete werkplekverhuizingen inclusief hardware, kabelmanagement, bureaustoelen, zit-sta bureaus en het opnieuw aansluiten van alle apparatuur.',
+            'title' => 'Werkplekverhuizing met meubilair en IT - ITproject.nl',
+            'description' => 'Laat je werkplekverhuizing uitvoeren door ITproject.nl. We verhuizen bureaus, stoelen en hardware, werken kabels weg en sluiten de apparatuur weer aan.',
         ],
     ],
 

@@ -129,17 +129,7 @@ if (! function_exists('page_breadcrumbs')) {
      */
     function page_breadcrumbs(Page $page): array
     {
-        $parent = config('seo.parents')[$page->path] ?? null;
-
-        if ($parent === null) {
-            foreach (config('site.menu') as $item) {
-                if (in_array('/'.$page->path.'/', array_column($item['children'] ?? [], 'url'), true)) {
-                    $parent = trim($item['url'], '/');
-                    break;
-                }
-            }
-        }
-
+        $parent = $page->parentPath();
         $crumbs = [];
         if ($parent !== null && $parent !== $page->path && ($parentPage = Page::where('path', $parent)->first(['path', 'title']))) {
             $crumbs[] = ['label' => $parentPage->title, 'url' => $parentPage->url()];
@@ -185,7 +175,7 @@ if (! function_exists('page_html')) {
                 // Een kaartje is ± een derde van de breedte (op mobiel de helft).
                 $image = str_replace('sizes="(max-width: 860px) 100vw, 820px"', 'sizes="(max-width: 640px) 50vw, 380px"', $c[1]);
 
-                return '<div class="card">'.$image.'<h3>'.$title.'</h3></div>';
+                return '<div class="card">'.$image.'<h'.$c[2].'>'.$title.'</h'.$c[2].'></div>';
             }, trim($m[0]));
 
             return '<div class="cards">'.$cards.'</div>';
@@ -213,13 +203,18 @@ if (! function_exists('content_blocks')) {
 
         $cards = '~(<div class="cards">(?:\s*<div class="card">.*?</div>)*\s*</div>)~s';
 
-        // Een kop met een prijs (<h2>€45,00</h2>) hoort bij het blok erboven.
-        foreach (preg_split('~(?=<h2(?:\s[^>]*)?>(?!\s*(?:€|&euro;)))~u', $html) as $section) {
-            foreach (preg_split($cards, $section, -1, PREG_SPLIT_DELIM_CAPTURE) as $part) {
-                if (str_starts_with($part, '<div class="cards">')) {
-                    $out .= $part;
-                } elseif (trim(strip_tags($part, '<img><iframe><table>')) !== '') {
-                    $out .= '<section class="blok content-blok">'.trim($part).'</section>';
+        // Kaartjes eerst apart zetten, zodat hun eigen h2 geen nieuw tekstblok start.
+        foreach (preg_split($cards, $html, -1, PREG_SPLIT_DELIM_CAPTURE) as $part) {
+            if (str_starts_with($part, '<div class="cards">')) {
+                $out .= $part;
+
+                continue;
+            }
+
+            // Een kop met een prijs hoort bij het blok erboven.
+            foreach (preg_split('~(?=<h2(?:\s[^>]*)?>(?!\s*(?:€|&euro;)))~u', $part) as $section) {
+                if (trim(strip_tags($section, '<img><iframe><table>')) !== '') {
+                    $out .= '<section class="blok content-blok">'.trim($section).'</section>';
                 }
             }
         }

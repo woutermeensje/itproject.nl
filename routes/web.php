@@ -3,7 +3,10 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /*
 | Alle URL's zijn gelijk aan de oude WordPress-site (met een slash aan het eind),
@@ -14,8 +17,13 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::post('/contactformulier', ContactController::class)->middleware('throttle:5,1')->name('contact.submit');
 
-// Sitemap (de oude Yoast-sitemaps sturen we hierheen door)
-Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+// Openbare bestanden zonder sessie of cookies. De domeincontrole blijft actief.
+Route::withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
+    ->group(function (): void {
+        Route::get('/sitemap.xml', [SitemapController::class, 'xml'])->name('sitemap');
+        Route::get('/llms.txt', [SitemapController::class, 'llms'])->name('llms');
+    });
+
 foreach (['sitemap_index.xml', 'wp-sitemap.xml', 'page-sitemap.xml'] as $old) {
     Route::permanentRedirect('/'.$old, '/sitemap.xml');
 }
